@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="app-page">
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Resume Builder</h1>
+      <p class="subtitle">Paste a job description or link — get a tailored resume in seconds.</p>
+    </header>
+
+    <form id="build-form" method="POST" action="/build">
+      <div class="input-toggle">
+        <button type="button" class="toggle-btn active" data-target="paste-panel">Paste text</button>
+        <button type="button" class="toggle-btn" data-target="url-panel">Use a URL</button>
+      </div>
+
+      <div id="paste-panel" class="input-panel">
+        <textarea
+          name="jd_text"
+          id="jd_text"
+          placeholder="Paste the full job description here…"
+          rows="16"
+        ></textarea>
+      </div>
+
+      <div id="url-panel" class="input-panel hidden">
+        <input
+          type="url"
+          name="jd_url"
+          id="jd_url"
+          placeholder="https://www.linkedin.com/jobs/view/… or any job posting URL"
+        >
+        <p class="hint">Works with LinkedIn, Greenhouse, Lever, Indeed, and most job boards.</p>
+      </div>
+
+      <button type="submit" class="btn-primary" id="submit-btn">
+        <span class="btn-label">Build my resume →</span>
+        <span class="btn-loading hidden">Building…</span>
+      </button>
+    </form>
+
+    <div id="error-box" class="error-box hidden"></div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
