@@ -1,5 +1,8 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
 .DS_Store
-*~
-*.swp
-*.swo
-*.sassc
+.vercel/
+venv/
+.venv/
