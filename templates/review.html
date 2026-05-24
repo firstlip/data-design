@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Resume{% if metadata and metadata.title %} — {{ metadata.title }}{% endif %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="review-page">
+
+  <!-- Action bar — hidden when printing -->
+  <div class="action-bar no-print">
+    <div class="action-bar-left">
+      <a href="/" class="btn-ghost">← Start over</a>
+      {% if metadata %}
+      <span class="job-badge">
+        {{ metadata.title }}{% if metadata.company %} · {{ metadata.company }}{% endif %}
+      </span>
+      {% endif %}
+    </div>
+    <div class="action-bar-right">
+      <button class="btn-secondary" id="save-bank-btn">Save to bank</button>
+      <button class="btn-secondary" id="save-drive-btn">Save to Drive</button>
+      <button class="btn-primary" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <div class="review-hint no-print">
+    <span>Click any text to edit it inline before saving or printing.</span>
+  </div>
+
+  <!-- The resume — editable inline -->
+  <div class="resume-wrapper" id="resume-content" contenteditable="true">
+    {{ resume_html | safe }}
+  </div>
+
+  <!-- Status messages -->
+  <div id="status-bar" class="status-bar no-print hidden"></div>
+
+  <!-- Hidden form for posting updated HTML -->
+  <form id="save-form" method="POST" action="/save" style="display:none">
+    <input type="hidden" name="resume_html" id="save-html-input">
+  </form>
+  <form id="drive-form" method="POST" action="/save-to-drive" style="display:none">
+    <input type="hidden" name="resume_html" id="drive-html-input">
+  </form>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
